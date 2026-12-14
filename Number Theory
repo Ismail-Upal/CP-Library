@@ -6,6 +6,25 @@ taw(N) = (a + 1) . (b + 1) . (c + 1) ..
 
 12 = 2 ^ 2 . 3
 taw(N) = (2 + 1) . (1 + 1) = 6
+----------------------------------------
+taw(N!) % mod :
+----------------------------------------
+N can be max prime of N!
+long long tau_factorial(int n) {
+    long long ans = 1;
+    for (int p = 2; p <= n; p++) {
+        if (prime[p]) {
+            int cnt = 0;
+            int x = n;
+            while (x > 0) {
+                x /= p;
+                cnt += x;
+            }
+            ans = ans * (cnt + 1) % MOD;
+        }
+    }
+    return ans;
+}
 -----------------------------------------
 Find divisors sqrt : O(sqrt(N))
 -----------------------------------------
