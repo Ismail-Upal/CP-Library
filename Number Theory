@@ -63,6 +63,79 @@ void sieve() {
         }
     }
 }
+------------------------------------------------------------------------
+Prime Factorization / Skeleton view of number : O(sqrt N)
+-----------------------------------------------------------------------
+vector<int> prime_factor(int n){
+    vector<int> factor;
+    for(int i = 2; i * i <= n; i++) {
+        while(n % i == 0) {
+            factor.push_back(i);
+            n /= i;
+        }
+    }
+    if(n > 1) factor.push_back(n);
+    return factor;
+}
+-----------------------------------------------------------
+Prime Factorization of N numbers:
+--------------------------------------------------------------
+const int N = 200004;
+vector<int> factors[N];
+vector<bool> prime(N, 1);
+
+void sieve(){
+    prime[0] = prime[1] = 0;
+
+    for(int i = 2; i * i < N; i++){
+        if(prime[i]){
+            for(int j = i * i; j < N; j += i){
+                prime[j] = 0;
+            }
+        }
+    }
+
+    for(int i = 2; i < N; i++){
+        if(prime[i]){
+            for(int j = i; j < N; j += i){
+                factors[j].push_back(i);
+            }
+        }
+    }
+}
+---------------------------------------------------------------
+Smallest Prime Factor : O(N log log N)
+---------------------------------------------------------------
+const int N = 1e6 + 5;
+int spf[N];
+void smallest_prime_factor(){
+    for(ll i = 2; i < N; i++) spf[i] = i;
+
+    for(ll i = 2; i * i < N; i++){
+        if(spf[i] == i){
+            for(ll j = i * i; j < N; j += i){
+                if(spf[j] == j) spf[j] = i;
+            }
+        }
+    }
+}
+----------------------------------------------------------
+Divisibility and large number : 
+----------------------------------------------------
+  string a; int b; cin >> a >> b;
+  int ans = 0;
+  for (int i = 0; i < a.size(); i++) {
+    ans = (ans * 10LL % b + (a[i] - '0')) % b;
+  }
+  // ans = a % b;
+  if (ans == 0) {
+    cout << "a is divisible by b\n";
+  }
+  else {
+    cout << "sad\n";
+  }
+  return 0;
+}
 --------------------------------------------------------------
 Euclid’s GCD algo : O(log max(a, b))
 -------------------------------------------------------------------
@@ -201,79 +274,6 @@ bool is_prime(ll n) {
         if (!miller_rabin(n, a)) return false;
     }
     return true;
-}
-------------------------------------------------------------------------
-Prime Factorization / Skeleton view of number : O(sqrt N)
------------------------------------------------------------------------
-vector<int> prime_factor(int n){
-    vector<int> factor;
-    for(int i = 2; i * i <= n; i++) {
-        while(n % i == 0) {
-            factor.push_back(i);
-            n /= i;
-        }
-    }
-    if(n > 1) factor.push_back(n);
-    return factor;
-}
------------------------------------------------------------
-Prime Factorization of N numbers:
---------------------------------------------------------------
-const int N = 200004;
-vector<int> factors[N];
-vector<bool> prime(N, 1);
-
-void sieve(){
-    prime[0] = prime[1] = 0;
-
-    for(int i = 2; i * i < N; i++){
-        if(prime[i]){
-            for(int j = i * i; j < N; j += i){
-                prime[j] = 0;
-            }
-        }
-    }
-
-    for(int i = 2; i < N; i++){
-        if(prime[i]){
-            for(int j = i; j < N; j += i){
-                factors[j].push_back(i);
-            }
-        }
-    }
-}
----------------------------------------------------------------
-Smallest Prime Factor : O(N log log N)
----------------------------------------------------------------
-const int N = 1e6 + 5;
-int spf[N];
-void smallest_prime_factor(){
-    for(ll i = 2; i < N; i++) spf[i] = i;
-
-    for(ll i = 2; i * i < N; i++){
-        if(spf[i] == i){
-            for(ll j = i * i; j < N; j += i){
-                if(spf[j] == j) spf[j] = i;
-            }
-        }
-    }
-}
-----------------------------------------------------------
-Divisibility and large number : 
-----------------------------------------------------
-  string a; int b; cin >> a >> b;
-  int ans = 0;
-  for (int i = 0; i < a.size(); i++) {
-    ans = (ans * 10LL % b + (a[i] - '0')) % b;
-  }
-  // ans = a % b;
-  if (ans == 0) {
-    cout << "a is divisible by b\n";
-  }
-  else {
-    cout << "sad\n";
-  }
-  return 0;
 }
 -------------------------------------------------
 Div by 2 : last digit is even
