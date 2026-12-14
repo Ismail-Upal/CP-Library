@@ -64,7 +64,7 @@ void sieve() {
     }
 }
 ------------------------------------------------------------------------
-Prime Factorization / Skeleton view of number : O(sqrt N)
+Prime Factorization / Skeleton view of number : O(logN sqrt N)
 -----------------------------------------------------------------------
 map<int, int> prime_factor(int n){
     map<int, int> fact;
@@ -81,7 +81,7 @@ map<int, int> prime_factor(int n){
     return fact;
 }
 -----------------------------------------------------------
-Prime Factorization of N numbers:
+Sieve Prime Factorization of N numbers: O(n log log n)
 --------------------------------------------------------------
 const int N = 200004;
 vector<int> factors[N];
