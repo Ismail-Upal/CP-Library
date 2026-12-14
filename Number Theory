@@ -35,7 +35,7 @@ int main() {
     }
 }
 ------------------------------------------
-Is Prime or not : O(sqrt(N) / 2) : good
+Is Prime or not : O(sqrt(N) / 2) 
 ------------------------------------------
 bool is_prime(int n){ 
     if(n == 2) return 1;
@@ -50,15 +50,15 @@ bool is_prime(int n){
 Sieve of Erathesthones to get all Prime : O(N log(log N)) 
 -------------------------------------------
 const int N = 1e7;
-vector<bool> prime(N + 1, 1);
+vector<bool> prime(N + 1, true);
 
 void sieve() {
-    prime[1] = 0;
+    prime[0] = prime[1] = false;
 
-    for(int i = 2; i * i <= N; i++){
-        if(prime[i]){
-            for(int j = i * i; j <= N; j += i){
-                prime[j] = 0;
+    for (int i = 2; i * i <= N; i++) {
+        if (prime[i]) {
+            for (int j = i * i; j <= N; j += i) {
+                prime[j] = false;
             }
         }
     }
